@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
+import { BreakpointObserver } from '@angular/cdk/layout';
 import {
   Router,
   RouterLink,
@@ -21,6 +22,14 @@ import {
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('sales-ui-clean');
-  router = inject(Router);
+  protected readonly title = signal('Miguel | Sales Management');
+  private breakpointObserver  = inject(BreakpointObserver);
+  isMobile = signal(false);
+
+  constructor() {
+   this.breakpointObserver.observe('(max-width:768px)')
+   .subscribe(result=> {
+    this.isMobile.set(result.matches);
+   })
+  }
 }
