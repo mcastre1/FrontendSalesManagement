@@ -68,7 +68,8 @@
 /* Active navigation item */
 
 .navigation a.active-link {
-  background: #6556b8;
+  background-color: #6556b8;
+  border-radius: 10px;
 
   --mdc-list-list-item-label-text-color: #ffffff;
   --mdc-list-list-item-leading-icon-color: #ffffff;

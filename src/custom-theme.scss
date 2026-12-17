@@ -67,3 +67,19 @@ body {
   // Reset the user agent margin.
   margin: 0;
 }
+
+.sidebar {
+  @include mat.list-overrides((
+    list-item-label-text-color: #e5e5f3,
+    list-item-leading-icon-color: #e5e5f3,
+    list-item-hover-label-text-color: #ffffff,
+    list-item-hover-leading-icon-color: #ffffff
+  ));
+}
+
+.sidebar .navigation a.active-link {
+  @include mat.list-overrides((
+    list-item-label-text-color: #ffffff,
+    list-item-leading-icon-color: #ffffff
+  ));
+}
