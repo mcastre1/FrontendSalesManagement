@@ -1,9 +1,21 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import {
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet
+} from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [MatSidenavModule,
+    MatIconModule,
+    MatListModule,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

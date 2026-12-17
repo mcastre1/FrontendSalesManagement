@@ -1,5 +1,82 @@
-.page-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 24px;
+
+/* Main layout */
+
+.app-container {
+  height: 100dvh;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 280px;
+  background: linear-gradient(
+    180deg,
+    #25264d 0%,
+    #171938 100%
+  );
+
+  color: white;
+  border-radius: 0;
+}
+
+/* Brand */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 26px 20px;
+  border-bottom: 1px solid #ffffff25;
+}
+
+.sidebar-header > mat-icon {
+  color: #a99cff;
+}
+
+.brand-text h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand-text span {
+  font-size: 12px;
+  color: #b9bad5;
+}
+
+/* Navigation */
+
+.navigation {
+  padding: 16px 10px;
+}
+
+.navigation a {
+  margin-bottom: 6px;
+  border-radius: 10px;
+
+  --mdc-list-list-item-label-text-color: #e5e5f3;
+  --mdc-list-list-item-leading-icon-color: #e5e5f3;
+}
+
+/* Hover */
+
+.navigation a:hover {
+  background: #ffffff15;
+}
+
+/* Active navigation item */
+
+.navigation a.active-link {
+  background: #6556b8;
+
+  --mdc-list-list-item-label-text-color: #ffffff;
+  --mdc-list-list-item-leading-icon-color: #ffffff;
+}
+
+/* Main content */
+
+.main-content {
+  background: #f5f6fa;
+  padding: 24px;
 }
