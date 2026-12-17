@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -15,6 +16,7 @@ import {
   imports: [MatSidenavModule,
     MatIconModule,
     MatListModule,
+    MatButtonModule,
     RouterLink,
     RouterLinkActive,
     RouterOutlet],

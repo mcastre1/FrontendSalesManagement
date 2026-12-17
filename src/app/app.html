@@ -1,7 +1,7 @@
 <mat-sidenav-container class="app-container">
 
     <!-- SIDEBAR -->
-    <mat-sidenav class="sidebar" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
+    <mat-sidenav #sidenav class="sidebar" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
         <div class="sidebar-header">
 
             <mat-icon>bar_chart</mat-icon>
@@ -56,7 +56,13 @@
 
     <!-- MAIN CONTENT -->
     <mat-sidenav-content class="main-content">
+        @if (isMobile()) {
+        <button mat-icon-button aria-label="Open navigation menu" (click)="sidenav.toggle()">
 
+            <mat-icon>menu</mat-icon>
+
+        </button>
+        }
         <router-outlet></router-outlet>
 
     </mat-sidenav-content>
