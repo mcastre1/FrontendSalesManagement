@@ -1,7 +1,7 @@
 <mat-sidenav-container class="app-container">
 
     <!-- SIDEBAR -->
-    <mat-sidenav class="sidebar" [mode]="isMobile() ? 'over' : 'side'" [opened]="true">
+    <mat-sidenav class="sidebar" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
         <div class="sidebar-header">
 
             <mat-icon>bar_chart</mat-icon>
