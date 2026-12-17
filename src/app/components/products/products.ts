@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { Product, ProductDTO } from '../models/product';
-import { ProductService } from '../services/product';
+import { Product, ProductDTO } from '../../models/product';
+import { ProductService } from '../../services/product';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule, MatFabButton} from '@angular/material/button';
