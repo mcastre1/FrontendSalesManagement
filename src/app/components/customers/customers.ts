@@ -8,6 +8,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 import { Customer } from '../../models/customer';
 import { CustomerDialog } from '../../dialogs/customer-dialog/customer-dialog';
+import { CustomerService } from '../../services/customer';
 
 @Component({
   selector: 'app-customers',
@@ -24,8 +25,10 @@ import { CustomerDialog } from '../../dialogs/customer-dialog/customer-dialog';
 export class Customers {
 
   private dialog = inject(MatDialog);
+  private customerService = inject(CustomerService);
 
   customers = signal<Customer[]>([]);
+  isLoading = signal(false);
 
   displayedColumns = [
     'name',
@@ -33,6 +36,21 @@ export class Customers {
     'phone',
     'actions'
   ];
+
+  ngOnInit(): void {
+    this.loadCustomers();
+  }
+
+  loadCustomers(): void {
+    this.isLoading.set(true);
+
+    this.customerService.getCustomers()
+    .subscribe({
+      next: (data) => {
+        this.customers.set(data);
+      }
+    });
+  }
 
   openCustomerDialog(customer?: Customer): void {
 
