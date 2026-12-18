@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>
+    {{ isEditing ? 'Edit Customer' : 'Add Customer' }}
+</h2>
+
+<mat-dialog-content>
+
+    <form [formGroup]="form" class="customer-form">
+
+        <div class="form-row">
+
+            <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput formControlName="firstName">
+
+                @if (form.controls.firstName.hasError('required')) {
+                <mat-error>First name is required</mat-error>
+                }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput formControlName="lastName">
+
+                @if (form.controls.lastName.hasError('required')) {
+                <mat-error>Last name is required</mat-error>
+                }
+            </mat-form-field>
+
+        </div>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email">
+
+            @if (form.controls.email.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+            }
+            @else if (form.controls.email.hasError('email')) {
+            <mat-error>Enter a valid email address</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput type="tel" formControlName="phone">
+
+            @if (form.controls.phone.hasError('required')) {
+            <mat-error>Phone number is required</mat-error>
+            }
+            @else if (form.controls.phone.hasError('pattern')) {
+            <mat-error>Enter a valid phone number</mat-error>
+            }
+        </mat-form-field>
+
+    </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+    <button mat-button mat-dialog-close>
+        Cancel
+    </button>
+
+    <button mat-flat-button class="save-button" [disabled]="form.invalid" (click)="save()">
+
+        {{ isEditing ? 'Save Changes' : 'Create Customer' }}
+
+    </button>
+
+</mat-dialog-actions>

@@ -1,0 +1,146 @@
+.customers-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #202540;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: #81879a;
+  font-size: 14px;
+}
+
+/* Add button */
+.add-button {
+  background: #6556b8 !important;
+  color: white !important;
+
+  border-radius: 10px;
+  padding: 22px 20px;
+  white-space: nowrap;
+}
+
+/* Card */
+.customers-card {
+  background: #ffffff;
+  border: 1px solid #e8eaf2;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(24, 30, 66, 0.04);
+  overflow: hidden;
+}
+
+.customers-card mat-card-content {
+  padding: 24px;
+}
+
+/* Table header */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #25294a;
+}
+
+.table-header span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #8b90a0;
+}
+
+/* Table */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.mat-mdc-header-cell {
+  color: #858b9c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mat-mdc-cell {
+  color: #454b65;
+  font-size: 14px;
+}
+
+.mat-mdc-row:hover {
+  background: #f8f7ff;
+}
+
+/* Delete action */
+.delete-button {
+  color: #dc5366;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 56px 20px;
+  color: #8b90a0;
+}
+
+.empty-state mat-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 48px;
+  color: #b8b4d8;
+}
+
+.empty-state h3 {
+  color: #333952;
+  margin: 12px 0 6px;
+}
+
+.empty-state p {
+  margin-bottom: 20px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  .customers-card mat-card-content {
+    padding: 16px;
+  }
+}
