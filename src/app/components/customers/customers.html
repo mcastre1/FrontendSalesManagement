@@ -1,1 +1,99 @@
-<p>customers works!</p>
+<section class="customers-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div>
+            <h1>Customers</h1>
+            <p>Manage your customer information and records.</p>
+        </div>
+
+        <button mat-flat-button class="add-button" (click)="openCustomerDialog()">
+            <mat-icon>add</mat-icon>
+            Add Customer
+        </button>
+    </div>
+
+    <!-- CUSTOMER CARD -->
+    <mat-card class="customers-card">
+        <mat-card-content>
+            <div class="table-header">
+                <div>
+                    <h2>All Customers</h2>
+                    <span>{{ customers().length }} customers</span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table mat-table [dataSource]="customers()">
+                    <!-- NAME -->
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Customer
+                        </th>
+                        <td mat-cell *matCellDef="let customer">
+                            <strong>
+                                {{ customer.firstName }}
+                                {{ customer.lastName }}
+                            </strong>
+                        </td>
+                    </ng-container>
+
+                    <!-- EMAIL -->
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Email
+                        </th>
+                        <td mat-cell *matCellDef="let customer">
+                            {{ customer.email }}
+                        </td>
+                    </ng-container>
+
+                    <!-- PHONE -->
+                    <ng-container matColumnDef="phone">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Phone
+                        </th>
+                        <td mat-cell *matCellDef="let customer">
+                            {{ customer.phone }}
+                        </td>
+                    </ng-container>
+
+                    <!-- ACTIONS -->
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Actions
+                        </th>
+                        <td mat-cell *matCellDef="let customer">
+                            <button mat-icon-button aria-label="Edit customer" (click)="openCustomerDialog(customer)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button aria-label="Delete customer" class="delete-button" disabled>
+                                <mat-icon>delete_outline</mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <!-- ROW DEFINITIONS -->
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns">
+                    </tr>
+
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+                    </tr>
+
+                    <!-- EMPTY STATE -->
+                    <tr *matNoDataRow>
+                        <td class="empty-state" [attr.colspan]="displayedColumns.length">
+                            <mat-icon>group_off</mat-icon>
+                            <h3>No customers yet</h3>
+                            <p>
+                                Get started by adding your first customer.
+                            </p>
+                            <button mat-stroked-button (click)="openCustomerDialog()">
+                                Add Customer
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</section>
