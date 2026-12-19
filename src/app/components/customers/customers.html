@@ -66,7 +66,11 @@
                             <button mat-icon-button aria-label="Edit customer" (click)="openCustomerDialog(customer)">
                                 <mat-icon>edit</mat-icon>
                             </button>
-                            <button mat-icon-button aria-label="Delete customer" class="delete-button" disabled>
+                            <button 
+                            mat-icon-button 
+                            [attr.aria-label]="'Delete ' + customer.firstName + ' ' + customer.lastName" 
+                            class="delete-button"
+                            (click)="deleteCustomer(customer)">
                                 <mat-icon>delete_outline</mat-icon>
                             </button>
                         </td>
