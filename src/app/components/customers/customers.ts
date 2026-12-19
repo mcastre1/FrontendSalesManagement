@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-
+import { Observable } from 'rxjs';
 import { Customer } from '../../models/customer';
 import { CustomerDialog } from '../../dialogs/customer-dialog/customer-dialog';
 import { CustomerService } from '../../services/customer';
@@ -45,11 +45,13 @@ export class Customers {
     this.isLoading.set(true);
 
     this.customerService.getCustomers()
-    .subscribe({
-      next: (data) => {
-        this.customers.set(data);
-      }
-    });
+      .subscribe({
+        next: (data) => {
+          this.customers.set(data);
+        }
+      });
+
+    console.log(this.customers());
   }
 
   openCustomerDialog(customer?: Customer): void {
@@ -61,9 +63,23 @@ export class Customers {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Customer form submitted:', result);
+      // If no data was passed after the dialog closed, return and do nothing.
+      if (!result) {
+        return;
       }
+
+      // If the dialog was opened and we passed a customer, we call the customer service's updateCustomer method 
+      // and pass in the data from the dialog
+      // else we call the createCustomer method and pass in the dialog data.
+      const request : Observable<Customer | void>= customer
+        ? this.customerService.updateCustomer(customer.id, result)
+        : this.customerService.createCustomer(result);
+
+      request.subscribe({
+        next: () => {
+          this.loadCustomers();
+        }
+      });
     });
 
   }
