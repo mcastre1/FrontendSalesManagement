@@ -19,15 +19,15 @@ export class ProductService {
     return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 
-  updateProduct(product: Product) : Observable<any>{
-    return this.http.put(`${this.apiUrl}/${product.id}`, product);
+  updateProduct(product: Product) : Observable<void>{
+    return this.http.put<void>(`${this.apiUrl}/${product.id}`, product);
   }
 
-  postProduct(product: ProductDTO) : Observable<any>{
-    return this.http.post(`${this.apiUrl}`, product);
+  postProduct(product: ProductDTO) : Observable<void>{
+    return this.http.post<void>(`${this.apiUrl}`, product);
   }
 
-  deleteProdcut(id: number) : Observable<any>{
-    return this.http.delete(`${this.apiUrl}/${id}`);
+  deleteProdcut(id: number) : Observable<void>{
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
