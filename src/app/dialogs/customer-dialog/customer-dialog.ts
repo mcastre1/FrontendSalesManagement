@@ -44,7 +44,7 @@ export class CustomerDialog {
       this.customer?.email ?? '',
       [Validators.required, Validators.email]
     ],
-    phoneNumber: [this.customer?.phone ?? '', [Validators.required, Validators.pattern(/^\+?[0-9\s().-]{7,20}$/)]]
+    phone: [this.customer?.phone ?? '', [Validators.required, Validators.pattern(/^\+?[0-9\s().-]{7,20}$/)]]
   });
 
   save(): void {
