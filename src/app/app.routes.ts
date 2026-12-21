@@ -4,24 +4,35 @@ import { Customers } from './components/customers/customers';
 import { Products } from './components/products/products';
 import { SalesReps } from './components/sales-reps/sales-reps';
 import { Sales } from './components/sales/sales';
+import { Login } from './components/login/login';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [{
   path: '',
   redirectTo: 'dashboard',
   pathMatch: 'full'
+},
+{
+  path: 'login',
+  component: Login
 }, {
   path: 'dashboard',
-  component: Dashboard
+  component: Dashboard,
+  canActivate: [authGuard]
 }, {
   path: 'products',
-  component: Products
+  component: Products,
+  canActivate: [authGuard]
 }, {
   path: 'customers',
-  component: Customers
+  component: Customers,
+  canActivate: [authGuard]
 }, {
   path: 'sales-reps',
-  component: SalesReps
+  component: SalesReps,
+  canActivate: [authGuard]
 }, {
   path: 'sales',
-  component: Sales
+  component: Sales,
+  canActivate: [authGuard]
 }];

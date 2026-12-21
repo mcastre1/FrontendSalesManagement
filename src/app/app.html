@@ -1,3 +1,4 @@
+@if(authService.currentUser()){
 <mat-sidenav-container class="app-container">
 
     <!-- SIDEBAR -->
@@ -68,3 +69,6 @@
     </mat-sidenav-content>
 
 </mat-sidenav-container>
+} @else {
+    <router-outlet></router-outlet>
+}

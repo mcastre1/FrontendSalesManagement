@@ -10,6 +10,7 @@ import {
   RouterLinkActive,
   RouterOutlet
 } from '@angular/router';
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
@@ -27,6 +28,7 @@ export class App {
   protected readonly title = signal('Miguel | Sales Management');
   private breakpointObserver  = inject(BreakpointObserver);
   isMobile = signal(false);
+  authService = inject(AuthService);
 
   constructor() {
    this.breakpointObserver.observe('(max-width:768px)')
