@@ -6,6 +6,7 @@ import { SalesReps } from './components/sales-reps/sales-reps';
 import { Sales } from './components/sales/sales';
 import { Login } from './components/login/login';
 import { authGuard } from './guards/auth.guard';
+import { roleGuard } from './guards/role-guard';
 
 export const routes: Routes = [{
   path: '',
@@ -30,7 +31,10 @@ export const routes: Routes = [{
 }, {
   path: 'sales-reps',
   component: SalesReps,
-  canActivate: [authGuard]
+  canActivate: [authGuard,roleGuard],
+  data: {
+    roles:['Admin']
+  }
 }, {
   path: 'sales',
   component: Sales,
