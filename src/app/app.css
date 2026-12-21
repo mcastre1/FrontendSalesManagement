@@ -81,3 +81,28 @@
   background: #f5f6fa;
   padding: 24px;
 }
+
+
+/* Logout Button styling */
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sidebar-links {
+  flex: 1;
+}
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  padding: 12px 16px;
+  margin-top: auto;
+
+  border-radius: 8px;
+}
