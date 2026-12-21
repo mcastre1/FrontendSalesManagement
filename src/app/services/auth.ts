@@ -67,6 +67,19 @@ export class AuthService {
 
   }
 
+  logout(): Observable<void> {
+  return this.http.post<void>(
+    `https://controllerbasedsalesapi-production.up.railway.app/api/auth/logout`,
+    {},
+    { withCredentials: true }
+  ).pipe(
+    tap(() => {
+      this.currentUser.set(null);
+      this.csrfToken.set(null);
+    })
+  );
+}
+
   restoreSession(): Observable<AuthUser> {
     return this.getCurrentUser().pipe(
       switchMap(user =>

@@ -60,6 +60,16 @@
 
         </mat-nav-list>
 
+        <button mat-button class="logout-button" type="button" (click)="logout()" [disabled]="isLoggingOut()">
+
+            <mat-icon>logout</mat-icon>
+
+            <span>
+                {{ isLoggingOut() ? 'Signing out...' : 'Logout' }}
+            </span>
+
+        </button>
+
     </mat-sidenav>
 
     <!-- MAIN CONTENT -->

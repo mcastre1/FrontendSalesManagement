@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 
 import { AuthService } from '../../services/auth';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -47,26 +48,18 @@ export class Login {
 
     const { email, password } = this.form.getRawValue();
 
-    this.authService.login(email, password).subscribe({
+    this.authService.login(email, password).pipe(
+      switchMap(() => this.authService.restoreSession())
+    ).subscribe({
       next: () => {
-
-        this.authService.getCurrentUser().subscribe({
-          next: () => {
-            this.isLoading.set(false);
-            this.router.navigate(['/dashboard']);
-          },
-          error: () => {
-            this.isLoading.set(false);
-            this.errorMessage.set(
-              'Login succeeded, but user information could not be loaded.'
-            );
-          }
-        });
-
+        this.isLoading.set(false);
+        this.router.navigate(['/dashboard']);
       },
       error: () => {
         this.isLoading.set(false);
-        this.errorMessage.set('Invalid email or password.');
+        this.errorMessage.set(
+          'Unable to complete login. Please try again.'
+        );
       }
     });
 

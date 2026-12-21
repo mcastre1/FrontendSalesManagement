@@ -26,14 +26,37 @@ import { AuthService } from './services/auth';
 })
 export class App {
   protected readonly title = signal('Miguel | Sales Management');
-  private breakpointObserver  = inject(BreakpointObserver);
+  private breakpointObserver = inject(BreakpointObserver);
   isMobile = signal(false);
   authService = inject(AuthService);
 
   constructor() {
-   this.breakpointObserver.observe('(max-width:768px)')
-   .subscribe(result=> {
-    this.isMobile.set(result.matches);
-   })
+    this.breakpointObserver.observe('(max-width:768px)')
+      .subscribe(result => {
+        this.isMobile.set(result.matches);
+      })
+  }
+
+  private router = inject(Router);
+
+  isLoggingOut = signal(false);
+
+  logout(): void {
+    if (this.isLoggingOut()) {
+      return;
+    }
+
+    this.isLoggingOut.set(true);
+
+    this.authService.logout().subscribe({
+      next: () => {
+        this.isLoggingOut.set(false);
+        this.router.navigate(['/login']);
+      },
+      error: (error) => {
+        this.isLoggingOut.set(false);
+        console.error('Logout failed:', error);
+      }
+    });
   }
 }
