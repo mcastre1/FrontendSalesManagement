@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
 import { AuthUser } from '../models/auth-user';
+import { switchMap, map} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -64,6 +65,16 @@ export class AuthService {
       }
     );
 
+  }
+
+  restoreSession(): Observable<AuthUser> {
+    return this.getCurrentUser().pipe(
+      switchMap(user =>
+        this.getCsrfToken().pipe(
+          map(() => user)
+        )
+      )
+    );
   }
 
 }

@@ -2,7 +2,8 @@
 <mat-sidenav-container class="app-container">
 
     <!-- SIDEBAR -->
-    <mat-sidenav #sidenav class="sidebar" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()" [autoFocus]="false">
+    <mat-sidenav #sidenav class="sidebar" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()"
+        [autoFocus]="false">
         <div class="sidebar-header">
 
             <mat-icon>bar_chart</mat-icon>
@@ -16,33 +17,39 @@
         <!-- NAVIGATION -->
         <mat-nav-list class="navigation">
 
-            <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" (click)="isMobile() && sidenav.close()" ariaCurrentWhenActive="page">
+            <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link"
+                (click)="isMobile() && sidenav.close()" ariaCurrentWhenActive="page">
 
                 <mat-icon matListItemIcon>dashboard</mat-icon>
                 <span matListItemTitle>Dashboard</span>
 
             </a>
 
-            <a mat-list-item routerLink="/customers" routerLinkActive="active-link" (click)="isMobile() && sidenav.close()">
+            <a mat-list-item routerLink="/customers" routerLinkActive="active-link"
+                (click)="isMobile() && sidenav.close()">
 
                 <mat-icon matListItemIcon>people</mat-icon>
                 <span matListItemTitle>Customers</span>
 
             </a>
 
-            <a mat-list-item routerLink="/products" routerLinkActive="active-link" (click)="isMobile() && sidenav.close()">
+            <a mat-list-item routerLink="/products" routerLinkActive="active-link"
+                (click)="isMobile() && sidenav.close()">
 
                 <mat-icon matListItemIcon>inventory_2</mat-icon>
                 <span matListItemTitle>Products</span>
 
             </a>
 
-            <a mat-list-item routerLink="/sales-reps" routerLinkActive="active-link" (click)="isMobile() && sidenav.close()">
+            @if(authService.hasRole('Admin')){
+            <a mat-list-item routerLink="/sales-reps" routerLinkActive="active-link"
+                (click)="isMobile() && sidenav.close()">
 
                 <mat-icon matListItemIcon>badge</mat-icon>
                 <span matListItemTitle>Sales Representatives</span>
 
             </a>
+            }
 
             <a mat-list-item routerLink="/sales" routerLinkActive="active-link" (click)="isMobile() && sidenav.close()">
 
@@ -70,5 +77,5 @@
 
 </mat-sidenav-container>
 } @else {
-    <router-outlet></router-outlet>
+<router-outlet></router-outlet>
 }
