@@ -1,0 +1,57 @@
+.login-container {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #171938,
+    #25264d
+  );
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 28px;
+  border-radius: 16px;
+
+  background: white;
+}
+
+mat-card-header {
+  margin-bottom: 28px;
+}
+
+mat-card-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+mat-card-subtitle {
+  margin-top: 8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+button[type="submit"] {
+  background: #6556b8;
+  color: white;
+  min-height: 44px;
+}
+
+.error-message {
+  color: #d14343;
+  font-size: 13px;
+}
