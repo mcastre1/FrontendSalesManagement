@@ -23,11 +23,17 @@ export const routes: Routes = [{
 }, {
   path: 'products',
   component: Products,
-  canActivate: [authGuard]
+  canActivate: [authGuard, roleGuard],
+  data: {
+    roles:['Admin','Viewer','SalesRep']
+  }
 }, {
   path: 'customers',
   component: Customers,
-  canActivate: [authGuard]
+  canActivate: [authGuard, roleGuard],
+  data: {
+    roles:['Admin', 'SalesRep']
+  }
 }, {
   path: 'sales-reps',
   component: SalesReps,
@@ -38,5 +44,8 @@ export const routes: Routes = [{
 }, {
   path: 'sales',
   component: Sales,
-  canActivate: [authGuard]
+  canActivate: [authGuard, roleGuard],
+  data: {
+    roles:['Admin', 'SalesRep']
+  }
 }];
