@@ -63,14 +63,14 @@
                             Actions
                         </th>
                         <td mat-cell *matCellDef="let customer">
-                            <button mat-icon-button aria-label="Edit customer" (click)="openCustomerDialog(customer)">
+                            <button mat-icon-button aria-label="Edit customer" (click)="openCustomerDialog(customer)" [disabled]="!(authService.hasRole('Admin'))">
                                 <mat-icon>edit</mat-icon>
                             </button>
                             <button 
                             mat-icon-button 
                             [attr.aria-label]="'Delete ' + customer.firstName + ' ' + customer.lastName" 
                             class="delete-button"
-                            (click)="deleteCustomer(customer)">
+                            (click)="deleteCustomer(customer)"  [disabled]="!(authService.hasRole('Admin'))">
                                 <mat-icon>delete_outline</mat-icon>
                             </button>
                         </td>
