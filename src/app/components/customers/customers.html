@@ -7,7 +7,7 @@
             <p>Manage your customer information and records.</p>
         </div>
 
-        <button mat-flat-button class="add-button" (click)="openCustomerDialog()">
+        <button mat-flat-button class="add-button" (click)="openCustomerDialog()" [hidden]="authService.hasRole('Viewer')" [disabled]="authService.hasRole('Viewer')">
             <mat-icon>add</mat-icon>
             Add Customer
         </button>
