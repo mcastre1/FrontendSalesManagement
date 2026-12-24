@@ -25,6 +25,7 @@
 
             </a>
 
+            @if(authService.hasRole('Admin') || authService.hasRole('SalesRep')){
             <a mat-list-item routerLink="/customers" routerLinkActive="active-link"
                 (click)="isMobile() && sidenav.close()">
 
@@ -32,7 +33,9 @@
                 <span matListItemTitle>Customers</span>
 
             </a>
+            }
 
+            @if(authService.hasRole('Admin') || authService.hasRole('SalesRep') || authService.hasRole('Viewer')){
             <a mat-list-item routerLink="/products" routerLinkActive="active-link"
                 (click)="isMobile() && sidenav.close()">
 
@@ -40,6 +43,7 @@
                 <span matListItemTitle>Products</span>
 
             </a>
+            }
 
             @if(authService.hasRole('Admin')){
             <a mat-list-item routerLink="/sales-reps" routerLinkActive="active-link"
@@ -51,12 +55,14 @@
             </a>
             }
 
+            @if(authService.hasRole('Admin') || authService.hasRole('SalesRep')){
             <a mat-list-item routerLink="/sales" routerLinkActive="active-link" (click)="isMobile() && sidenav.close()">
 
                 <mat-icon matListItemIcon>shopping_cart</mat-icon>
                 <span matListItemTitle>Sales</span>
 
             </a>
+            }
 
         </mat-nav-list>
 
