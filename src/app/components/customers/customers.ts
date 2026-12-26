@@ -10,6 +10,7 @@ import { Customer } from '../../models/customer';
 import { CustomerDialog } from '../../dialogs/customer-dialog/customer-dialog';
 import { CustomerService } from '../../services/customer';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-customers',
@@ -28,6 +29,7 @@ export class Customers {
   private dialog = inject(MatDialog);
   private customerService = inject(CustomerService);
   private snackbar = inject(MatSnackBar);
+  authService = inject(AuthService);
 
   customers = signal<Customer[]>([]);
   isLoading = signal(false);

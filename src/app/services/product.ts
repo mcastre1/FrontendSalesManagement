@@ -7,7 +7,7 @@ import { Product, ProductDTO} from '../models/product';
   providedIn: 'root',
 })
 export class ProductService {
-  private apiUrl = 'https://localhost:7152/api/products';
+  private apiUrl = 'https://controllerbasedsalesapi-production.up.railway.app/api/products';
 
   constructor(private http: HttpClient) { }
 
