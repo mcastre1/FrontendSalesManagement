@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-products',
-  imports: [],
+  imports: [MatCardModule],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
