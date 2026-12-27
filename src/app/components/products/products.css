@@ -54,3 +54,8 @@
   font-size: 13px;
   color: #8b90a0;
 }
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
