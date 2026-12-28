@@ -4,10 +4,11 @@ import { Product } from '../../models/product';
 import { AuthService } from '../../services/auth';
 import { ProductService } from '../../services/product';
 import { MatTableModule } from '@angular/material/table';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-products',
-  imports: [MatCardModule, MatTableModule],
+  imports: [MatCardModule, MatTableModule, MatIconModule],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
