@@ -3,10 +3,11 @@ import { MatCardModule } from '@angular/material/card';
 import { Product } from '../../models/product';
 import { AuthService } from '../../services/auth';
 import { ProductService } from '../../services/product';
+import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-products',
-  imports: [MatCardModule],
+  imports: [MatCardModule, MatTableModule],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
@@ -14,6 +15,7 @@ export class Products {
   authService = inject(AuthService);
   private productService = inject(ProductService);
   products = signal<Product[]>([]);
+  displayedColumns = ["name","price"];
 
   ngOnInit():void{
     this.loadProducts();
