@@ -1,11 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, signal, inject} from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { Product } from '../../models/product';
+import { AuthService } from '../../services/auth';
+import { ProductService } from '../../services/product';
+import { MatTableModule } from '@angular/material/table';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-products',
-  imports: [],
+  imports: [MatCardModule, MatTableModule, MatIconModule],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
 export class Products {
+  authService = inject(AuthService);
+  private productService = inject(ProductService);
+  products = signal<Product[]>([]);
+  displayedColumns = ["name","price"];
 
+  ngOnInit():void{
+    this.loadProducts();
+  }
+
+  loadProducts() : void {
+    this.productService.getProducts()
+    .subscribe({
+      next: (data) => {
+        this.products.set(data);
+      }
+    });
+  }
 }
