@@ -16,7 +16,7 @@ export class Products {
   authService = inject(AuthService);
   private productService = inject(ProductService);
   products = signal<Product[]>([]);
-  displayedColumns = ["name","price"];
+  displayedColumns = ["name","price","actions"];
 
   ngOnInit():void{
     this.loadProducts();
@@ -29,5 +29,13 @@ export class Products {
         this.products.set(data);
       }
     });
+  }
+
+  deleteProduct(product : Product):void{
+    console.log("deleting-> " + product);
+  }
+
+  openProductDialog(product: Product):void{
+    console.log("opening-> " + product)
   }
 }
