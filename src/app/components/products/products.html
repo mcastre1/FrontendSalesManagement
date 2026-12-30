@@ -32,7 +32,21 @@
                             {{product.price}}
                         </td>
                     </ng-container>
-
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Actions
+                        </th>
+                        <td mat-cell *matCellDef="let product">
+                            <button mat-icon-button aria-label="Edit customer" (click)="openProductDialog(product)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button
+                                [attr.aria-label]="'Delete ' + product.name"
+                                class="delete-button" (click)="deleteProduct(product)">
+                                <mat-icon>delete_outline</mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
 
                     <!-- Rows -->
                     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
