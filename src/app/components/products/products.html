@@ -4,6 +4,10 @@
             <h1>Products</h1>
             <p>Manage your product information and records.</p>
         </div>
+        <button mat-flat-button class="add-button" (click)="openProductDialog()">
+            <mat-icon>add</mat-icon>
+            Add Product
+        </button>
     </div>
 
     <mat-card class="products-card">
@@ -40,9 +44,8 @@
                             <button mat-icon-button aria-label="Edit customer" (click)="openProductDialog(product)">
                                 <mat-icon>edit</mat-icon>
                             </button>
-                            <button mat-icon-button
-                                [attr.aria-label]="'Delete ' + product.name"
-                                class="delete-button" (click)="deleteProduct(product)">
+                            <button mat-icon-button [attr.aria-label]="'Delete ' + product.name" class="delete-button"
+                                (click)="deleteProduct(product)">
                                 <mat-icon>delete_outline</mat-icon>
                             </button>
                         </td>

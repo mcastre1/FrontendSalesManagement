@@ -5,10 +5,11 @@ import { AuthService } from '../../services/auth';
 import { ProductService } from '../../services/product';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
+import { MatAnchor } from '@angular/material/button';
 
 @Component({
   selector: 'app-products',
-  imports: [MatCardModule, MatTableModule, MatIconModule],
+  imports: [MatCardModule, MatTableModule, MatIconModule, MatAnchor],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
@@ -35,7 +36,7 @@ export class Products {
     console.log("deleting-> " + product);
   }
 
-  openProductDialog(product: Product):void{
+  openProductDialog(product?: Product):void{
     console.log("opening-> " + product)
   }
 }

@@ -25,6 +25,15 @@
   font-size: 14px;
 }
 
+.add-button {
+  background: #6556b8 !important;
+  color: white !important;
+
+  border-radius: 10px;
+  padding: 22px 20px;
+  white-space: nowrap;
+}
+
 .products-card {
     background: #ffffff;
     border: 1px solid #e8eaf2;
@@ -110,5 +119,10 @@ table {
 
   .products-card mat-card-content {
     padding: 16px;
+  }
+
+  .add-button {
+    width: 100%;
+
   }
 }
